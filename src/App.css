@@ -85,6 +85,13 @@ h1 {
   color: #aaa;
 }
 
+.priority-select {
+  padding: 4px 8px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
 .edit-row {
   display: flex;
   gap: 8px;

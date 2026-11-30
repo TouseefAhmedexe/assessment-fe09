@@ -75,6 +75,17 @@ function App() {
     setEditingTitle('');
   }
 
+  function changePriority(id, priority) {
+    setTasks(function (prevTasks) {
+      return prevTasks.map(function (task) {
+        if (task.id === id) {
+          return { ...task, priority: priority };
+        }
+        return task;
+      });
+    });
+  }
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
@@ -129,7 +140,17 @@ function App() {
               ) : (
                 <>
                   <span className="task-title">{task.title}</span>
-                  <span className="task-priority">Priority: {task.priority}</span>
+                  <select
+                    className="priority-select"
+                    value={task.priority}
+                    onChange={function (e) {
+                      changePriority(task.id, e.target.value);
+                    }}
+                  >
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
                   <span className="task-status">
                     {task.completed ? 'Completed' : 'Pending'}
                   </span>
