@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
 import './App.css';
+import AddTaskForm from './AddTaskForm';
+import FilterBar from './FilterBar';
+import TaskItem from './TaskItem';
+
+let nextId = 4;
 
 function App() {
   const [tasks, setTasks] = useState([
@@ -20,11 +25,12 @@ function App() {
       return;
     }
     const task = {
-      id: Date.now(),
+      id: nextId,
       title: newTitle.trim(),
       completed: false,
       priority: newPriority,
     };
+    nextId = nextId + 1;
     setTasks(function (prevTasks) {
       return [...prevTasks, task];
     });
@@ -88,6 +94,18 @@ function App() {
     });
   }
 
+  function handleFilterChange(value) {
+    setFilter(value);
+    setEditingId(null);
+    setEditingTitle('');
+  }
+
+  function handleSearchChange(e) {
+    setSearchQuery(e.target.value);
+    setEditingId(null);
+    setEditingTitle('');
+  }
+
   function getFilteredTasks() {
     if (filter === 'completed') {
       return tasks.filter(function (task) {
@@ -110,27 +128,27 @@ function App() {
   const completedCount = tasks.filter(function (task) { return task.completed; }).length;
   const pendingCount = tasks.filter(function (task) { return !task.completed; }).length;
 
+  function getEmptyMessage() {
+    if (tasks.length === 0) {
+      return 'No tasks yet. Add a task above.';
+    }
+    if (searchQuery !== '') {
+      return 'No tasks match your search.';
+    }
+    return 'No tasks in this category.';
+  }
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
 
-      <div className="add-task-form">
-        <input
-          type="text"
-          placeholder="Enter task title"
-          value={newTitle}
-          onChange={function (e) { setNewTitle(e.target.value); }}
-        />
-        <select
-          value={newPriority}
-          onChange={function (e) { setNewPriority(e.target.value); }}
-        >
-          <option value="low">Low</option>
-          <option value="medium">Medium</option>
-          <option value="high">High</option>
-        </select>
-        <button onClick={addTask}>Add Task</button>
-      </div>
+      <AddTaskForm
+        newTitle={newTitle}
+        newPriority={newPriority}
+        onTitleChange={function (e) { setNewTitle(e.target.value); }}
+        onPriorityChange={function (e) { setNewPriority(e.target.value); }}
+        onAdd={addTask}
+      />
 
       <div className="task-counts">
         <span>Total: {totalCount}</span>
@@ -143,91 +161,31 @@ function App() {
           type="text"
           placeholder="Search tasks..."
           value={searchQuery}
-          onChange={function (e) { setSearchQuery(e.target.value); }}
+          onChange={handleSearchChange}
         />
       </div>
 
-      <div className="filter-bar">
-        <button
-          className={filter === 'all' ? 'filter-btn active' : 'filter-btn'}
-          onClick={function () { setFilter('all'); }}
-        >
-          All
-        </button>
-        <button
-          className={filter === 'pending' ? 'filter-btn active' : 'filter-btn'}
-          onClick={function () { setFilter('pending'); }}
-        >
-          Pending
-        </button>
-        <button
-          className={filter === 'completed' ? 'filter-btn active' : 'filter-btn'}
-          onClick={function () { setFilter('completed'); }}
-        >
-          Completed
-        </button>
-      </div>
+      <FilterBar filter={filter} onFilterChange={handleFilterChange} />
 
       <ul className="task-list">
         {filteredTasks.length === 0 && (
-          <li className="empty-state">No tasks to show.</li>
+          <li className="empty-state">{getEmptyMessage()}</li>
         )}
         {filteredTasks.map(function (task) {
           return (
-            <li key={task.id} className={task.completed ? 'task-item completed' : 'task-item'}>
-              {editingId === task.id ? (
-                <div className="edit-row">
-                  <input
-                    type="text"
-                    value={editingTitle}
-                    onChange={function (e) { setEditingTitle(e.target.value); }}
-                  />
-                  <button
-                    className="btn-save"
-                    onClick={function () { saveTitle(task.id); }}
-                  >
-                    Save
-                  </button>
-                  <button className="btn-cancel" onClick={cancelEditing}>
-                    Cancel
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <span className="task-title">{task.title}</span>
-                  <select
-                    className="priority-select"
-                    value={task.priority}
-                    onChange={function (e) { changePriority(task.id, e.target.value); }}
-                  >
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                  </select>
-                  <span className="task-status">
-                    {task.completed ? 'Completed' : 'Pending'}
-                  </span>
-                  <button
-                    className="btn-edit"
-                    onClick={function () { startEditing(task); }}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="btn-toggle"
-                    onClick={function () { toggleCompleted(task.id); }}
-                  >
-                    {task.completed ? 'Mark Pending' : 'Mark Complete'}
-                  </button>
-                  <button
-                    className="btn-delete"
-                    onClick={function () { deleteTask(task.id); }}
-                  >
-                    Delete
-                  </button>
-                </>
-              )}
-            </li>
+            <TaskItem
+              key={task.id}
+              task={task}
+              editingId={editingId}
+              editingTitle={editingTitle}
+              onStartEditing={startEditing}
+              onEditingTitleChange={function (e) { setEditingTitle(e.target.value); }}
+              onSaveTitle={saveTitle}
+              onCancelEditing={cancelEditing}
+              onToggleCompleted={toggleCompleted}
+              onChangePriority={changePriority}
+              onDelete={deleteTask}
+            />
           );
         })}
       </ul>
