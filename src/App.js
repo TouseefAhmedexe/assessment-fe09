@@ -8,9 +8,52 @@ function App() {
     { id: 3, title: 'Complete React assignment', completed: false, priority: 'high' },
   ]);
 
+  const [newTitle, setNewTitle] = useState('');
+  const [newPriority, setNewPriority] = useState('medium');
+
+  function addTask() {
+    if (newTitle.trim() === '') {
+      return;
+    }
+    const task = {
+      id: Date.now(),
+      title: newTitle.trim(),
+      completed: false,
+      priority: newPriority,
+    };
+    setTasks(function (prevTasks) {
+      return [...prevTasks, task];
+    });
+    setNewTitle('');
+    setNewPriority('medium');
+  }
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
+
+      <div className="add-task-form">
+        <input
+          type="text"
+          placeholder="Enter task title"
+          value={newTitle}
+          onChange={function (e) {
+            setNewTitle(e.target.value);
+          }}
+        />
+        <select
+          value={newPriority}
+          onChange={function (e) {
+            setNewPriority(e.target.value);
+          }}
+        >
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button onClick={addTask}>Add Task</button>
+      </div>
+
       <ul className="task-list">
         {tasks.map(function (task) {
           return (
