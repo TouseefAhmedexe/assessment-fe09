@@ -12,6 +12,7 @@ function App() {
   const [newPriority, setNewPriority] = useState('medium');
   const [editingId, setEditingId] = useState(null);
   const [editingTitle, setEditingTitle] = useState('');
+  const [filter, setFilter] = useState('all');
 
   function addTask() {
     if (newTitle.trim() === '') {
@@ -86,6 +87,22 @@ function App() {
     });
   }
 
+  function getFilteredTasks() {
+    if (filter === 'completed') {
+      return tasks.filter(function (task) {
+        return task.completed === true;
+      });
+    }
+    if (filter === 'pending') {
+      return tasks.filter(function (task) {
+        return task.completed === false;
+      });
+    }
+    return tasks;
+  }
+
+  const filteredTasks = getFilteredTasks();
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
@@ -112,8 +129,29 @@ function App() {
         <button onClick={addTask}>Add Task</button>
       </div>
 
+      <div className="filter-bar">
+        <button
+          className={filter === 'all' ? 'filter-btn active' : 'filter-btn'}
+          onClick={function () { setFilter('all'); }}
+        >
+          All
+        </button>
+        <button
+          className={filter === 'pending' ? 'filter-btn active' : 'filter-btn'}
+          onClick={function () { setFilter('pending'); }}
+        >
+          Pending
+        </button>
+        <button
+          className={filter === 'completed' ? 'filter-btn active' : 'filter-btn'}
+          onClick={function () { setFilter('completed'); }}
+        >
+          Completed
+        </button>
+      </div>
+
       <ul className="task-list">
-        {tasks.map(function (task) {
+        {filteredTasks.map(function (task) {
           return (
             <li key={task.id} className={task.completed ? 'task-item completed' : 'task-item'}>
               {editingId === task.id ? (
