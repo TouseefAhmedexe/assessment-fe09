@@ -175,7 +175,10 @@ function App() {
       </div>
 
       <ul className="task-list">
-        {filteredTasks.map(function (task) {
+        {filteredTasks.length === 0 ? (
+          <li className="empty-state">No tasks to show.</li>
+        ) : (
+          filteredTasks.map(function (task) {
           return (
             <li key={task.id} className={task.completed ? 'task-item completed' : 'task-item'}>
               {editingId === task.id ? (
@@ -244,7 +247,8 @@ function App() {
               )}
             </li>
           );
-        })}
+        })
+        )}
       </ul>
     </div>
   );

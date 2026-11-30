@@ -224,3 +224,11 @@ h1 {
   color: #555;
   font-weight: bold;
 }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 16px;
+  color: #999;
+  list-style: none;
+}
