@@ -106,6 +106,10 @@ function App() {
     return task.title.toLowerCase().includes(searchQuery.toLowerCase());
   });
 
+  const totalCount = tasks.length;
+  const completedCount = tasks.filter(function (task) { return task.completed; }).length;
+  const pendingCount = tasks.filter(function (task) { return !task.completed; }).length;
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
@@ -130,6 +134,12 @@ function App() {
           <option value="high">High</option>
         </select>
         <button onClick={addTask}>Add Task</button>
+      </div>
+
+      <div className="task-counts">
+        <span>Total: {totalCount}</span>
+        <span>Completed: {completedCount}</span>
+        <span>Pending: {pendingCount}</span>
       </div>
 
       <div className="search-bar">
