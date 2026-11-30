@@ -79,3 +79,17 @@ h1 {
   font-weight: bold;
   color: #555;
 }
+
+.btn-delete {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #e25555;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+}

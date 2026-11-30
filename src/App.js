@@ -28,6 +28,14 @@ function App() {
     setNewPriority('medium');
   }
 
+  function deleteTask(id) {
+    setTasks(function (prevTasks) {
+      return prevTasks.filter(function (task) {
+        return task.id !== id;
+      });
+    });
+  }
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
@@ -63,6 +71,14 @@ function App() {
               <span className="task-status">
                 {task.completed ? 'Completed' : 'Pending'}
               </span>
+              <button
+                className="btn-delete"
+                onClick={function () {
+                  deleteTask(task.id);
+                }}
+              >
+                Delete
+              </button>
             </li>
           );
         })}
