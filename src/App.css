@@ -85,6 +85,63 @@ h1 {
   color: #aaa;
 }
 
+.edit-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+}
+
+.edit-row input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.btn-edit {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #f0a500;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-edit:hover {
+  background-color: #c88400;
+}
+
+.btn-save {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background-color: #357abd;
+}
+
+.btn-cancel {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #aaa;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background-color: #888;
+}
+
 .btn-toggle {
   padding: 6px 12px;
   font-size: 13px;

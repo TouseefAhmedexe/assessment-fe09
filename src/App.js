@@ -10,6 +10,8 @@ function App() {
 
   const [newTitle, setNewTitle] = useState('');
   const [newPriority, setNewPriority] = useState('medium');
+  const [editingId, setEditingId] = useState(null);
+  const [editingTitle, setEditingTitle] = useState('');
 
   function addTask() {
     if (newTitle.trim() === '') {
@@ -47,6 +49,32 @@ function App() {
     });
   }
 
+  function startEditing(task) {
+    setEditingId(task.id);
+    setEditingTitle(task.title);
+  }
+
+  function saveTitle(id) {
+    if (editingTitle.trim() === '') {
+      return;
+    }
+    setTasks(function (prevTasks) {
+      return prevTasks.map(function (task) {
+        if (task.id === id) {
+          return { ...task, title: editingTitle.trim() };
+        }
+        return task;
+      });
+    });
+    setEditingId(null);
+    setEditingTitle('');
+  }
+
+  function cancelEditing() {
+    setEditingId(null);
+    setEditingTitle('');
+  }
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
@@ -77,27 +105,60 @@ function App() {
         {tasks.map(function (task) {
           return (
             <li key={task.id} className={task.completed ? 'task-item completed' : 'task-item'}>
-              <span className="task-title">{task.title}</span>
-              <span className="task-priority">Priority: {task.priority}</span>
-              <span className="task-status">
-                {task.completed ? 'Completed' : 'Pending'}
-              </span>
-              <button
-                className="btn-toggle"
-                onClick={function () {
-                  toggleCompleted(task.id);
-                }}
-              >
-                {task.completed ? 'Mark Pending' : 'Mark Complete'}
-              </button>
-              <button
-                className="btn-delete"
-                onClick={function () {
-                  deleteTask(task.id);
-                }}
-              >
-                Delete
-              </button>
+              {editingId === task.id ? (
+                <div className="edit-row">
+                  <input
+                    type="text"
+                    value={editingTitle}
+                    onChange={function (e) {
+                      setEditingTitle(e.target.value);
+                    }}
+                  />
+                  <button
+                    className="btn-save"
+                    onClick={function () {
+                      saveTitle(task.id);
+                    }}
+                  >
+                    Save
+                  </button>
+                  <button className="btn-cancel" onClick={cancelEditing}>
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <span className="task-title">{task.title}</span>
+                  <span className="task-priority">Priority: {task.priority}</span>
+                  <span className="task-status">
+                    {task.completed ? 'Completed' : 'Pending'}
+                  </span>
+                  <button
+                    className="btn-edit"
+                    onClick={function () {
+                      startEditing(task);
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="btn-toggle"
+                    onClick={function () {
+                      toggleCompleted(task.id);
+                    }}
+                  >
+                    {task.completed ? 'Mark Pending' : 'Mark Complete'}
+                  </button>
+                  <button
+                    className="btn-delete"
+                    onClick={function () {
+                      deleteTask(task.id);
+                    }}
+                  >
+                    Delete
+                  </button>
+                </>
+              )}
             </li>
           );
         })}
