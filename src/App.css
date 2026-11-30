@@ -80,6 +80,25 @@ h1 {
   color: #555;
 }
 
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.btn-toggle {
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #5cb85c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-toggle:hover {
+  background-color: #449d44;
+}
+
 .btn-delete {
   padding: 6px 12px;
   font-size: 13px;

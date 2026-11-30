@@ -36,6 +36,17 @@ function App() {
     });
   }
 
+  function toggleCompleted(id) {
+    setTasks(function (prevTasks) {
+      return prevTasks.map(function (task) {
+        if (task.id === id) {
+          return { ...task, completed: !task.completed };
+        }
+        return task;
+      });
+    });
+  }
+
   return (
     <div className="app">
       <h1>Task Manager</h1>
@@ -65,12 +76,20 @@ function App() {
       <ul className="task-list">
         {tasks.map(function (task) {
           return (
-            <li key={task.id} className="task-item">
+            <li key={task.id} className={task.completed ? 'task-item completed' : 'task-item'}>
               <span className="task-title">{task.title}</span>
               <span className="task-priority">Priority: {task.priority}</span>
               <span className="task-status">
                 {task.completed ? 'Completed' : 'Pending'}
               </span>
+              <button
+                className="btn-toggle"
+                onClick={function () {
+                  toggleCompleted(task.id);
+                }}
+              >
+                {task.completed ? 'Mark Pending' : 'Mark Complete'}
+              </button>
               <button
                 className="btn-delete"
                 onClick={function () {
