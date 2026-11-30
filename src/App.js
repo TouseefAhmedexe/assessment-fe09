@@ -13,6 +13,7 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [editingTitle, setEditingTitle] = useState('');
   const [filter, setFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   function addTask() {
     if (newTitle.trim() === '') {
@@ -101,7 +102,9 @@ function App() {
     return tasks;
   }
 
-  const filteredTasks = getFilteredTasks();
+  const filteredTasks = getFilteredTasks().filter(function (task) {
+    return task.title.toLowerCase().includes(searchQuery.toLowerCase());
+  });
 
   return (
     <div className="app">
@@ -127,6 +130,17 @@ function App() {
           <option value="high">High</option>
         </select>
         <button onClick={addTask}>Add Task</button>
+      </div>
+
+      <div className="search-bar">
+        <input
+          type="text"
+          placeholder="Search tasks..."
+          value={searchQuery}
+          onChange={function (e) {
+            setSearchQuery(e.target.value);
+          }}
+        />
       </div>
 
       <div className="filter-bar">
