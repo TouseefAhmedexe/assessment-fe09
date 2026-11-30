@@ -119,15 +119,11 @@ function App() {
           type="text"
           placeholder="Enter task title"
           value={newTitle}
-          onChange={function (e) {
-            setNewTitle(e.target.value);
-          }}
+          onChange={function (e) { setNewTitle(e.target.value); }}
         />
         <select
           value={newPriority}
-          onChange={function (e) {
-            setNewPriority(e.target.value);
-          }}
+          onChange={function (e) { setNewPriority(e.target.value); }}
         >
           <option value="low">Low</option>
           <option value="medium">Medium</option>
@@ -147,9 +143,7 @@ function App() {
           type="text"
           placeholder="Search tasks..."
           value={searchQuery}
-          onChange={function (e) {
-            setSearchQuery(e.target.value);
-          }}
+          onChange={function (e) { setSearchQuery(e.target.value); }}
         />
       </div>
 
@@ -175,10 +169,10 @@ function App() {
       </div>
 
       <ul className="task-list">
-        {filteredTasks.length === 0 ? (
+        {filteredTasks.length === 0 && (
           <li className="empty-state">No tasks to show.</li>
-        ) : (
-          filteredTasks.map(function (task) {
+        )}
+        {filteredTasks.map(function (task) {
           return (
             <li key={task.id} className={task.completed ? 'task-item completed' : 'task-item'}>
               {editingId === task.id ? (
@@ -186,15 +180,11 @@ function App() {
                   <input
                     type="text"
                     value={editingTitle}
-                    onChange={function (e) {
-                      setEditingTitle(e.target.value);
-                    }}
+                    onChange={function (e) { setEditingTitle(e.target.value); }}
                   />
                   <button
                     className="btn-save"
-                    onClick={function () {
-                      saveTitle(task.id);
-                    }}
+                    onClick={function () { saveTitle(task.id); }}
                   >
                     Save
                   </button>
@@ -208,9 +198,7 @@ function App() {
                   <select
                     className="priority-select"
                     value={task.priority}
-                    onChange={function (e) {
-                      changePriority(task.id, e.target.value);
-                    }}
+                    onChange={function (e) { changePriority(task.id, e.target.value); }}
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -221,25 +209,19 @@ function App() {
                   </span>
                   <button
                     className="btn-edit"
-                    onClick={function () {
-                      startEditing(task);
-                    }}
+                    onClick={function () { startEditing(task); }}
                   >
                     Edit
                   </button>
                   <button
                     className="btn-toggle"
-                    onClick={function () {
-                      toggleCompleted(task.id);
-                    }}
+                    onClick={function () { toggleCompleted(task.id); }}
                   >
                     {task.completed ? 'Mark Pending' : 'Mark Complete'}
                   </button>
                   <button
                     className="btn-delete"
-                    onClick={function () {
-                      deleteTask(task.id);
-                    }}
+                    onClick={function () { deleteTask(task.id); }}
                   >
                     Delete
                   </button>
@@ -247,8 +229,7 @@ function App() {
               )}
             </li>
           );
-        })
-        )}
+        })}
       </ul>
     </div>
   );
